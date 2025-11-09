@@ -1,0 +1,23 @@
+{
+	"name": "PlatformIO Environment",
+	"image": "mcr.microsoft.com/devcontainers/python:3.11-bookworm",
+
+	// This command runs *after* the container is built.
+	// It installs PlatformIO directly, bypassing the GitHub error.
+	"postCreateCommand": "pip install platformio",
+
+	// This gives the container access to your USB ports
+	"runArgs": [
+		"--privileged",
+		"--device=/dev/ttyUSB0:/dev/ttyUSB0"
+	],
+
+	// This auto-installs the VS Code extension
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"platformio.platformio-ide"
+			]
+		}
+	}
+}
